@@ -1,0 +1,231 @@
+{
+  "date": "2026-12-13",
+  "theoryTopics": 45,
+  "linkedQuestions": 630,
+  "totalPassed": 55,
+  "theoryChecks": [
+    {
+      "name": "45개 이론과 630문항 연결 누락 없음",
+      "pass": true
+    },
+    {
+      "name": "기존 수정본의 630문항 정답 유지",
+      "pass": true
+    },
+    {
+      "name": "모든 소주제에 적용 조건·예제·확인 문제 포함",
+      "pass": true
+    },
+    {
+      "name": "주요 오류·혼동 문항 12개 이론 연결 검증",
+      "pass": true
+    },
+    {
+      "name": "홈에서 역학 이론으로 진입",
+      "pass": true
+    },
+    {
+      "name": "5단원 45개 이론 카드 열기·예제 표시",
+      "pass": true
+    },
+    {
+      "name": "확인 문제 답 펼치기",
+      "pass": true
+    },
+    {
+      "name": "단원 안에서 이론 검색",
+      "pass": true
+    },
+    {
+      "name": "검색 결과 없음·특수문자 처리",
+      "pass": true
+    },
+    {
+      "name": "이론에서 관련 기출 20문항 표시",
+      "pass": true
+    },
+    {
+      "name": "관련 기출 추가 보기",
+      "pass": true
+    },
+    {
+      "name": "기출에서 관련 이론 펼치기",
+      "pass": true
+    },
+    {
+      "name": "이론을 읽으며 답안 선택·이론 패널 유지",
+      "pass": true
+    },
+    {
+      "name": "이론 관련 기출에 급수 필터 적용",
+      "pass": true
+    },
+    {
+      "name": "단원 목록의 이론 바로가기·돌아가기",
+      "pass": true
+    },
+    {
+      "name": "문항 관련 이론에서 전체 단원 보기·문항 복귀",
+      "pass": true
+    },
+    {
+      "name": "모의고사 제출 전 이론 숨김·제출 후 공개",
+      "pass": true
+    },
+    {
+      "name": "채점 결과의 양자수 이론 연결",
+      "pass": true
+    },
+    {
+      "name": "390px 모바일 이론 화면 가로 넘침 없음",
+      "pass": true
+    },
+    {
+      "name": "1280px 데스크톱 이론 화면 가로 넘침 없음",
+      "pass": true
+    },
+    {
+      "name": "중복 ID·브라우저 실행 오류 없음",
+      "pass": true
+    }
+  ],
+  "regressionTests": [
+    {
+      "name": "630문항 ID·이미지 경로·선지 해설·중복 데이터 동기화",
+      "pass": true
+    },
+    {
+      "name": "2022 국가직 최종정답표 25문항 일치",
+      "pass": true
+    },
+    {
+      "name": "기본 화면 실행",
+      "pass": true
+    },
+    {
+      "name": "오늘 풀이 수 즉시 갱신",
+      "pass": true
+    },
+    {
+      "name": "북마크 목록 접근",
+      "pass": true
+    },
+    {
+      "name": "북마크 해제 시 목록 갱신",
+      "pass": true
+    },
+    {
+      "name": "시험 종류 필터 후 급수 전환",
+      "pass": true
+    },
+    {
+      "name": "모의고사 시작 전 정답·해설 숨김",
+      "pass": true
+    },
+    {
+      "name": "시험 답안 선택 시 정답 미노출",
+      "pass": true
+    },
+    {
+      "name": "시험 임시 답안과 학습 기록 분리",
+      "pass": true
+    },
+    {
+      "name": "화면 이동 시 시험 타이머 정지",
+      "pass": true
+    },
+    {
+      "name": "시험 재개 시 OMR·남은 시간 복원",
+      "pass": true
+    },
+    {
+      "name": "독립된 시험 점수·제출 시 타이머 정지",
+      "pass": true
+    },
+    {
+      "name": "중복 채점·중복 이력 방지",
+      "pass": true
+    },
+    {
+      "name": "수정한 접촉력 해설 표시",
+      "pass": true
+    },
+    {
+      "name": "재시험 이전 답안 혼입 방지",
+      "pass": true
+    },
+    {
+      "name": "빈 재시험은 0점·이전 정답 미합산",
+      "pass": true
+    },
+    {
+      "name": "새로고침 후 진행 중 시험 복구",
+      "pass": true
+    },
+    {
+      "name": "시간 종료 시 자동 제출",
+      "pass": true
+    },
+    {
+      "name": "재풀이 시작 시 이전 정답 숨김",
+      "pass": true
+    },
+    {
+      "name": "재풀이 후 이전 날짜 이력 보존",
+      "pass": true
+    },
+    {
+      "name": "백업에 풀이 이력 포함",
+      "pass": true
+    },
+    {
+      "name": "백업 내보내기·초기화·복원 왕복",
+      "pass": true
+    },
+    {
+      "name": "잘못된 백업 거부·기존 기록 유지",
+      "pass": true
+    },
+    {
+      "name": "문항 기록 삭제 즉시 반영",
+      "pass": true
+    },
+    {
+      "name": "푼 문제 제외 시 0문항이면 재포함하지 않음",
+      "pass": true
+    },
+    {
+      "name": "기존 기록을 수정된 정답으로 재계산",
+      "pass": true
+    },
+    {
+      "name": "박막 위상 반전 수정 확인",
+      "pass": true
+    },
+    {
+      "name": "중복 DOM ID 없음",
+      "pass": true
+    },
+    {
+      "name": "이미지 확대·ESC 닫기",
+      "pass": true
+    },
+    {
+      "name": "390px 모바일 가로 넘침 없음",
+      "pass": true
+    },
+    {
+      "name": "1280px 데스크톱 가로 넘침 없음",
+      "pass": true
+    },
+    {
+      "name": "630개 이미지 실제 디코딩",
+      "pass": true
+    },
+    {
+      "name": "브라우저 실행 오류 없음",
+      "pass": true
+    }
+  ],
+  "runtimeErrors": []
+}

@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.zip
+phys_study_backup*.json

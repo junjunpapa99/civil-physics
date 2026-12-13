@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101a3a">
+<title>공무원 물리 기출 · 7·9급 630문항</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101a3a'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23ffd479'%3E%E2%9A%9B%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#101a3a; --navy2:#1b2a55; --ink:#16203c; --sub:#64708c; --line:#e3e7f0;
+  --bg:#f4f6fb; --card:#fff; --gold:#c8a24a; --accent:#3b5bdb; --accent2:#5b7bf0;
+  --green:#12895b; --greenbg:#e6f6ee; --red:#c8352f; --redbg:#fdeceb;
+  --u1:#1f5f9e; --u2:#b0621b; --u3:#2f6f4f; --u4:#7a3b8f; --u5:#a33b4b;
+  --sh:0 2px 10px rgba(17,26,58,.07);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
+  -webkit-text-size-adjust:100%}
+body{min-height:100vh;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+#app{max-width:780px;margin:0 auto;padding:0 0 96px;min-height:100vh}
+.hidden{display:none!important}
+.topbar{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,#101a3a,#1a2650);color:#fff;
+  padding:12px 14px 10px;box-shadow:0 2px 12px rgba(17,26,58,.18)}
+.tb-row{display:flex;align-items:center;gap:10px}
+.tb-row .t1{font-size:16.5px;font-weight:800;letter-spacing:-.3px}
+.tb-row .t2{font-size:11px;color:#b9c4e6;margin-top:2px}
+.grow{flex:1}
+.gbtn{display:flex;gap:5px;background:rgba(255,255,255,.1);border-radius:11px;padding:3px}
+.gbtn button{font-size:12px;font-weight:700;color:#cfd8f5;padding:5px 9px;border-radius:8px}
+.gbtn button.on{background:#fff;color:#16203c}
+.iconbtn{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.1);display:flex;
+  align-items:center;justify-content:center;font-size:15px}
+.wrap{padding:12px 14px 0}
+.card{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:14px}
+.hero{background:linear-gradient(135deg,#1d2a55,#2c3f7a 60%,#3b5bdb);border-radius:20px;padding:16px;color:#fff;
+  box-shadow:0 8px 24px rgba(29,42,85,.25);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-50px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero-top{display:flex;justify-content:space-between;font-size:12px;color:#c9d3f5}
+.hero-num{font-size:32px;font-weight:900;letter-spacing:-1px;margin-top:4px}
+.hero-num small{font-size:14px;font-weight:700;color:#b8c4ee}
+.hero-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.18);margin-top:12px;overflow:hidden}
+.hero-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd479,#f7b731);width:0;transition:width .4s}
+.hero-mini{display:flex;gap:8px;margin-top:12px}
+.hero-mini div{flex:1;background:rgba(255,255,255,.12);border-radius:12px;padding:8px 9px;font-size:11px;color:#cfd8f5}
+.hero-mini b{display:block;font-size:15px;color:#fff;margin-top:2px}
+h2.sec{font-size:13px;color:var(--sub);font-weight:800;margin:18px 2px 8px;letter-spacing:-.2px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#fff;border-radius:16px;padding:14px;box-shadow:var(--sh);text-align:left;position:relative}
+.tile .ic{font-size:20px}
+.tile b{display:block;font-size:14.5px;margin-top:7px;letter-spacing:-.3px}
+.tile span{display:block;font-size:11.5px;color:var(--sub);margin-top:3px;line-height:1.45}
+.tile .badge{position:absolute;right:10px;top:10px;font-size:10.5px;font-weight:800;color:#fff;
+  background:var(--accent);border-radius:99px;padding:2px 7px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;font-size:12px;font-weight:710;padding:7px 12px;border-radius:99px;
+  background:#fff;border:1px solid var(--line);color:#3d4864}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.qcard{background:#fff;border-radius:16px;box-shadow:var(--sh);padding:12px;margin-bottom:12px}
+.qhead{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--sub);margin-bottom:8px}
+.qhead .no{font-weight:900;color:var(--ink);font-size:13px}
+.qhead .tag{background:#eef1f8;color:#43507a;border-radius:7px;padding:2px 7px;font-weight:700}
+.qimg{width:100%;border-radius:10px;border:1px solid #eceff6;background:#fff;display:block}
+.omr{display:flex;gap:7px;margin-top:10px}
+.omr button{flex:1;height:42px;border-radius:11px;border:1.5px solid var(--line);background:#fbfcff;
+  font-weight:800;font-size:15px;color:#3d4864}
+.omr button.sel{border-color:var(--accent);background:#eef2ff;color:var(--accent)}
+.omr button.ok{border-color:var(--green);background:var(--greenbg);color:var(--green)}
+.omr button.no{border-color:var(--red);background:var(--redbg);color:var(--red)}
+.qa{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+.qa button{font-size:12px;font-weight:700;color:#43507a;background:#f2f4fa;border-radius:9px;padding:7px 10px}
+.qa button.act{background:#e7ecff;color:var(--accent)}
+.ex{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;font-size:13px;line-height:1.62}
+.ex .lbl{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--navy2);
+  border-radius:6px;padding:2px 7px;margin-bottom:6px}
+.ex .fml{background:#f6f8fd;border:1px solid #e4e9f5;border-radius:10px;padding:9px 11px;margin:6px 0;
+  font-size:13.5px;overflow-x:auto}
+.ex .stp{margin:3px 0;padding-left:14px;position:relative}
+.ex .stp:before{content:"·";position:absolute;left:4px;color:var(--accent)}
+.ex .res{background:var(--greenbg);color:#0b5f41;border-radius:10px;padding:8px 11px;font-weight:800;margin-top:7px}
+.ex .cn{display:flex;gap:7px;margin:5px 0;font-size:12.5px;line-height:1.55}
+.ex .cn .m{flex:0 0 20px;height:20px;border-radius:50%;font-size:11px;font-weight:900;display:flex;
+  align-items:center;justify-content:center;color:#fff}
+.ex .cn .m.o{background:var(--green)} .ex .cn .m.x{background:var(--red)}
+.ex .key{background:#fff8e8;border:1px solid #f3e3bd;border-radius:10px;padding:9px 11px;margin-top:8px;font-size:12.5px}
+.timer{display:flex;align-items:center;gap:10px;background:#0f1833;color:#fff;border-radius:14px;padding:10px 12px;margin-bottom:12px}
+.timer .tm{font-size:24px;font-weight:900;letter-spacing:.5px;font-variant-numeric:tabular-nums}
+.timer .bar{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+.timer .bar i{display:block;height:100%;background:linear-gradient(90deg,#7cf1b0,#30c47e);width:100%}
+.timer button{background:rgba(255,255,255,.14);border-radius:9px;padding:7px 10px;font-size:12px;font-weight:800;color:#fff}
+.rowline{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.rowline:last-child{border-bottom:0}
+.rowline .nm{font-weight:800;font-size:14px}
+.rowline .ds{font-size:11.5px;color:var(--sub);margin-top:2px}
+.pill{font-size:11px;font-weight:800;border-radius:99px;padding:4px 9px;background:#eef1f8;color:#43507a}
+.pill.g{background:var(--greenbg);color:var(--green)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;
+  font-weight:700;color:#8a93ab;padding:4px 0}
+.tabbar button .ic{font-size:19px;line-height:1}
+.tabbar button.on{color:var(--accent)}
+.empty{text-align:center;color:var(--sub);font-size:13px;padding:34px 10px}
+.omrgrid{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:10px}
+.omrgrid .cell{text-align:center}
+.omrgrid .cell b{display:block;font-size:9.5px;color:var(--sub);font-weight:700}
+.omrgrid .cell button{width:100%;aspect-ratio:1;border-radius:5px;border:1px solid var(--line);
+  font-size:10px;font-weight:800;color:#5b6580;background:#fbfcff;padding:0}
+.omrgrid .cell button.done{background:#eef2ff;border-color:#c9d3f8;color:var(--accent)}
+.scorebox{background:linear-gradient(135deg,#12895b,#1fa06b);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+.scorebox b{font-size:30px;font-weight:900}
+.tip{font-size:12px;color:var(--sub);line-height:1.6}
+.sumsec{margin-bottom:12px}
+.sumsec h3{font-size:13.5px;margin:0 0 8px;color:#25305a}
+.sumsec .f{font-size:12.5px;line-height:1.75;color:#3a4360}
+.sumsec .f b{color:#1a2b6b}
+#zoom{position:fixed;inset:0;z-index:99;background:rgba(8,12,26,.94);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:8px}
+#zoom img{width:100%;max-width:900px;background:#fff;border-radius:8px}
+#zoom .x{position:fixed;right:12px;top:12px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:20px}
+.image-button{display:block;width:100%;padding:0;text-align:left}
+.qhead{flex-wrap:wrap}.qhead .tag{background:#eef1f8;color:#43507a}
+.omr button:disabled{opacity:1;cursor:default}
+.timer button:disabled{opacity:.5;cursor:default}
+.choice-heading{margin-top:8px;font-weight:800;color:#43507a}
+.omrgrid{grid-template-columns:repeat(10,minmax(0,1fr));margin-bottom:10px}
+.omrgrid .cell button{min-height:26px;font-size:12px}
+.scorebox{margin-top:12px}.scorebox .pill{margin-top:8px}
+#storageNotice{margin:12px 14px;background:#fff2d9;padding:12px;border-radius:10px}
+@media(max-width:420px){.tb-row{gap:6px}.tb-row .t1{font-size:15px}.gbtn button{padding:5px 7px}.rowline{flex-wrap:wrap}}
+.theory-intro{margin-bottom:12px;line-height:1.7;font-size:13px}
+.theory-toolbar{margin:12px 0}.theory-toolbar label{font-size:12px;color:var(--sub);display:block;margin:10px 0 5px}
+.theory-search{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.theory-status{font-size:12px;color:var(--sub);margin:9px 2px}
+.theory-topic{background:#fff;border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+.theory-topic>summary{padding:14px;cursor:pointer;font-weight:800;font-size:14px;color:#25305a;line-height:1.5}
+.theory-topic[open]>summary{background:#edf2ff;border-bottom:1px solid var(--line)}
+.theory-body{padding:4px 14px 15px;font-size:13px;line-height:1.75;overflow-wrap:anywhere}
+.theory-body h4{font-size:12px;color:#344a87;margin:16px 0 5px}.theory-body p{margin:5px 0}
+.theory-body ul,.theory-body ol{padding-left:21px;margin:5px 0}.theory-body li{margin:4px 0}
+.theory-formula{font-family:inherit;white-space:pre-wrap;background:#f4f6fc;border-radius:9px;padding:9px 11px;margin:6px 0;overflow-wrap:anywhere}
+.theory-example{background:#eaf7f0;border-left:3px solid #168b60;border-radius:7px;padding:11px;margin-top:14px}
+.theory-pitfalls{background:#fff7e6;border-radius:9px;padding:9px 12px;margin-top:14px}.theory-pitfalls h4{margin-top:0;color:#805a19}
+.theory-check{border-top:1px dashed var(--line);margin-top:14px;padding-top:10px}.theory-check>summary{cursor:pointer;font-weight:700;color:#344a87}
+.theory-source{font-size:11px;color:var(--sub);margin-top:12px}.theory-source a{color:#3b5bdb}
+.theory-panel{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.theory-panel .theory-topic{box-shadow:none}
+.theory-panel-title{font-size:13px;font-weight:800;margin-bottom:5px}.theory-related-heading{font-size:15px;margin:22px 0 10px}
+.theory-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.theory-actions button{font-size:12px}
+.theory-more{width:100%;padding:12px;margin:8px 0 20px;background:#e7ecff;border-radius:10px;color:#25305a;font-weight:800}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="storageNotice" class="hidden" role="status">학습 기록을 저장할 수 없습니다. 브라우저 저장 공간을 확인하고 JSON으로 백업해 주세요.</div>
+  <div class="topbar">
+    <div class="tb-row">
+      <div>
+        <div class="t1">공무원 물리 기출</div>
+        <div class="t2" id="tbSub">2017~2026 · 30회차 630문항</div>
+      </div>
+      <div class="grow"></div>
+      <div class="gbtn" id="gradeBtns">
+        <button data-g="all" class="on">전체</button>
+        <button data-g="7">7급</button>
+        <button data-g="9">9급</button>
+      </div>
+      <button class="iconbtn" id="btnRec" style="font-size:11px;font-weight:800">기록</button>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <section id="tab-home" class="tabwrap">
+    <div class="wrap">
+      <div class="hero">
+        <div class="hero-top"><span>학습 현황</span><span id="heroGrade">전체</span></div>
+        <div class="hero-num"><span id="hSolved">0</span><small> / <span id="hTotal">630</span>문항</small></div>
+        <div class="hero-bar"><i id="hBar"></i></div>
+        <div class="hero-mini">
+          <div>정답률<b id="hRate">-</b></div>
+          <div>오답<b id="hWrong">0</b></div>
+          <div>북마크<b id="hBook">0</b></div>
+        </div>
+      </div>
+      <h2 class="sec">오늘의 학습</h2>
+      <div class="tiles">
+        <button class="tile" data-go="today"><div class="ic">🎲</div><b>오늘의 10문제</b><span>10분 타이머 · 즉시 채점</span></button>
+        <button class="tile" data-go="session"><div class="ic">📚</div><b>회차별 모의고사</b><span>문항당 1분 · 제출 후 채점</span></button>
+        <button class="tile" data-go="unit"><div class="ic">🧭</div><b>단원별 풀이</b><span>역학·열·파동·전자기·현대</span></button>
+        <button class="tile" data-go="wrong"><div class="ic">❌</div><b>오답노트</b><span><span id="tWrong" style="display:inline">0</span>문제 다시 풀기</span></button>
+      </div>
+      <h2 class="sec">요약</h2>
+      <div class="tiles">
+        <button class="tile" data-go="summary"><div class="ic">📖</div><b>단원별 이론</b><span>개념·공식·예제·관련 기출</span></button>
+        <button class="tile" data-go="record"><div class="ic">📅</div><b>날짜별 기록</b><span>일자별 풀이·정답률</span></button>
+        <button class="tile" data-go="book"><div class="ic">⭐</div><b>북마크 모아보기</b><span>별표한 문항 다시 학습</span></button>
+      </div>
+      <p class="tip" style="margin:14px 2px 0">기출문제 출처: 인사혁신처 국가공무원 채용시스템(gongmuwon.gosi.kr) · 모두의기출(cbtexam.kr) · 모닝스터디(morningstudy.com). 문항 이미지는 원본 문제지 PDF에서 그대로 잘라 사용했습니다.</p>
+    </div>
+  </section>
+
+  <!-- TODAY -->
+  <section id="tab-today" class="tabwrap hidden">
+    <div class="wrap">
+      <div class="timer">
+        <div class="tm" id="tmNum">10:00</div>
+        <div class="bar"><i id="tmBar"></i></div>
+        <button id="tmStart">시작</button>
+        <button id="tmReset">초기화</button>
+      </div>
+      <div class="chips" style="margin-bottom:10px">
+        <button class="chip on" id="todayRedraw">다시 뽑기</button>
+        <button class="chip" id="todayExclude">푼 문제 제외</button>
+        <span class="pill" id="todayStat" style="align-self:center"></span>
+      </div>
+      <div id="todayList"></div>
+    </div>
+  </section>
+
+  <!-- SESSION -->
+  <section id="tab-session" class="tabwrap hidden">
+    <div class="wrap" id="sessionHome">
+      <h2 class="sec">회차 선택</h2>
+      <div class="chips" id="sessFilter" style="margin-bottom:10px"></div>
+      <div id="sessList"></div>
+    </div>
+    <div class="wrap hidden" id="sessionExam"></div>
+  </section>
+
+  <!-- UNIT -->
+  <section id="tab-unit" class="tabwrap hidden">
+    <div class="wrap">
+      <h2 class="sec">단원별 기출</h2>
+      <div id="unitList"></div>
+      <div id="unitQuestions"></div>
+    </div>
+  </section>
+
+  <!-- WRONG -->
+  <section id="tab-wrong" class="tabwrap hidden">
+    <div class="wrap">
+      <h2 class="sec">오답노트</h2>
+      <div id="wrongList"></div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section id="tab-summary" class="tabwrap hidden">
+    <div class="wrap">
+      <h2 class="sec">단원별 물리 이론</h2>
+      <div class="card theory-intro">개념 → 공식과 적용 조건 → 예제 → 확인 문제 순서로 학습하세요. 기출문항의 ‘관련 이론’에서도 같은 내용을 볼 수 있습니다.</div>
+      <button id="theoryBack" class="chip hidden">이전 문제로 돌아가기</button>
+      <div class="theory-toolbar">
+        <div class="chips" id="theoryUnitFilter" aria-label="이론 단원 선택"></div>
+        <label for="theorySearch">선택한 단원 안에서 검색</label>
+        <input id="theorySearch" class="theory-search" type="search" placeholder="개념·공식·주의점 검색" autocomplete="off">
+        <div id="theoryStat" class="theory-status" role="status" aria-live="polite"></div>
+      </div>
+      <div id="summaryList"></div>
+      <div id="theoryRelated"></div>
+    </div>
+  </section>
+
+  <!-- RECORD -->
+  <section id="tab-book" class="tabwrap hidden"><div class="wrap"><h2 class="sec">북마크</h2><div id="bookList"></div></div></section>
+  <section id="tab-record" class="tabwrap hidden">
+    <div class="wrap">
+      <h2 class="sec">날짜별 풀이 기록</h2>
+      <div id="recordList"></div>
+      <div class="card" style="margin-top:12px">
+        <div class="tip">학습 기록은 이 브라우저에 저장됩니다. 재풀이 이력은 날짜별로 보존되며, 기존 버전에서 이미 덮어쓴 과거 이력은 복구할 수 없습니다.</div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="chip" id="btnExport">JSON 내보내기</button>
+          <button class="chip" id="btnImport">JSON 복원</button>
+          <button class="chip" id="btnClear">기록 초기화</button>
+        </div>
+        <input type="file" id="backupFile" accept="application/json,.json" class="hidden" aria-label="학습 기록 백업 파일">
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabbar" id="tabbar">
+    <button data-tab="home" class="on"><span class="ic">🏠</span>홈</button>
+    <button data-tab="today"><span class="ic">🎲</span>오늘</button>
+    <button data-tab="unit"><span class="ic">🧭</span>단원별</button>
+    <button data-tab="session"><span class="ic">📚</span>회차별</button>
+    <button data-tab="book"><span class="ic">⭐</span>북마크</button>
+  </nav>
+</div>
+<div id="zoom" class="hidden"><button class="x" id="zoomX">✕</button><img id="zoomImg" src="" alt="문제 확대"></div>
+<script src="data/questions.js"></script>
+<script src="data/summary.js"></script>
+<script src="data/theory.js"></script>
+<script src="data/theory-links.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
