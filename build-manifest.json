@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-17",
   "edition": "GitHub Pages 배포본",
   "repository": "junjunpapa99/civil-physics",
   "theoryTopics": 45,
   "linkedQuestions": 630,
-  "testsPassed": 55,
+  "testsPassed": 59,
   "errors": 0,
   "files": [
     {
@@ -24,8 +24,8 @@
     },
     {
       "path": "app.js",
-      "bytes": 31193,
-      "sha256": "fd438db0941bade5b1a43d1aadf823ed20add3b1ac2923cf00f770d8afa5e8b7"
+      "bytes": 33831,
+      "sha256": "5a376ab4cb58dba6f138a01f29d9eaa0fc94499ccb0fbe6ded342e793270125e"
     },
     {
       "path": "data/base.json",
@@ -3364,8 +3364,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 19051,
-      "sha256": "04a00b66e8561fd08f403877b7ea281cbd507ad119a07beb83e0e57a6ce392fa"
+      "bytes": 19054,
+      "sha256": "0242cd1518e397059bd75add8080cf5980c0943abda886022cdf0d555a134636"
     },
     {
       "path": "README.md",

@@ -27,9 +27,9 @@
     if (a.deadline) a.left = Math.max(0, Math.ceil((a.deadline - Date.now()) / 1000));
     a.left = Math.min(a.left, s.count * 60); a.deadline = null;
   });
-  var state = { grade: 'all', tab: 'home', track: 'all', unit: null, unitFilter: 'all', exam: null, exclude: false };
+  var state = { grade: 'all', tab: 'home', track: 'all', unit: null, unitFilter: 'all', exam: null, exclude: false, theoryBack: false };
   state.theoryUnit = '역학'; state.theoryQuery = ''; state.theoryTopic = null; state.theoryLimit = 20;
-  var theoryReturn = null;
+  var navigationKey = 'physicsStudy';
   var retry = {}, todayClock = { left: 600, deadline: null, key: '' };
   function todayKey() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function save() { LS.set('solved', solved); LS.set('book', book); LS.set('history', history); LS.set('today_v2', today); LS.set('exams', exams); }
@@ -82,11 +82,82 @@
     if (todayClock.deadline) todayClock.left = Math.max(0, Math.ceil((todayClock.deadline - Date.now()) / 1000)); todayClock.deadline = null;
     if (state.exam && exams[state.exam]) { var a = exams[state.exam]; if (a.deadline) { a.left = Math.max(0, Math.ceil((a.deadline - Date.now()) / 1000)); a.deadline = null; LS.set('exams', exams); } }
   }
-  function show(tab) {
-    pauseTimers(); state.exam = null; state.tab = tab; ['home', 'today', 'session', 'unit', 'wrong', 'summary', 'record', 'book'].forEach(function (t) { $('tab-' + t).classList.toggle('hidden', t !== tab); });
+  function activeSection() {
+    if (state.tab === 'session') return $(state.exam ? 'sessionExam' : 'sessionHome');
+    return $('tab-' + state.tab);
+  }
+  function visibleCardIds(section, selector) {
+    return Array.from(section.querySelectorAll(selector), function (el) {
+      return el.closest('[data-card]').id;
+    });
+  }
+  // Store the view and scroll position only. Answers, scores and clocks stay in the study records.
+  function captureScreen() {
+    var section = activeSection();
+    return {
+      view: { ...state },
+      explanations: visibleCardIds(section, '.ex:not(.hidden)'),
+      theories: visibleCardIds(section, '.theory-panel:not(.hidden)'),
+      openTopics: Array.from(section.querySelectorAll('#summaryList > details[open]'), function (el) { return el.id; }),
+      submitted: !!exams[state.exam]?.submitted,
+      image: $('zoomImg').getAttribute('src') || null,
+      scrollY: window.scrollY
+    };
+  }
+  function writeScreen(method, screen) {
+    var browserHistory = window.history;
+    browserHistory[method]({ ...browserHistory.state, [navigationKey]: screen }, '');
+  }
+  function navigate(change) {
+    var before = captureScreen();
+    writeScreen('replaceState', before);
+    change();
+    var after = captureScreen();
+    if (JSON.stringify(before) !== JSON.stringify(after)) writeScreen('pushState', after);
+  }
+  function displayScreen() {
+    var tab = state.tab;
+    ['home', 'today', 'session', 'unit', 'wrong', 'summary', 'record', 'book'].forEach(function (t) { $('tab-' + t).classList.toggle('hidden', t !== tab); });
     document.querySelectorAll('#tabbar [data-tab]').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === tab); });
-    if (tab === 'session') { state.exam = null; $('sessionHome').classList.remove('hidden'); $('sessionExam').classList.add('hidden'); }
-    renderHome(); renderActive(); window.scrollTo(0, 0);
+    document.querySelectorAll('#gradeBtns [data-g]').forEach(function (b) { b.classList.toggle('on', b.dataset.g === state.grade); });
+    $('sessionHome').classList.toggle('hidden', !!state.exam);
+    $('sessionExam').classList.toggle('hidden', !state.exam);
+    renderHome();
+    renderActive();
+  }
+  function show(tab, configure) {
+    navigate(function () {
+      pauseTimers();
+      state.exam = null;
+      state.tab = tab;
+      state.theoryBack = false;
+      if (configure) configure();
+      displayScreen();
+      window.scrollTo(0, 0);
+    });
+  }
+  function restoreScreen(screen) {
+    var view = screen.view;
+    if (state.tab !== view.tab || state.exam !== view.exam) pauseTimers();
+    Object.assign(state, view);
+    if (state.exam && !exams[state.exam]) state.exam = null;
+    displayScreen();
+    if (!state.exam || screen.submitted) {
+      var open = new Set(screen.explanations);
+      activeSection().querySelectorAll('.ex').forEach(function (el) {
+        el.classList.toggle('hidden', !open.has(el.closest('[data-card]').id));
+      });
+    }
+    screen.theories.forEach(function (id) {
+      var el = $(id);
+      if (el && activeSection().contains(el)) setRelatedTheory(el, true);
+    });
+    screen.openTopics.forEach(function (id) {
+      var el = $(id);
+      if (el) el.open = true;
+    });
+    setZoom(screen.image);
+    window.scrollTo(0, screen.scrollY);
   }
   function renderActive() {
     if (state.tab === 'today') renderToday();
@@ -121,7 +192,15 @@
   }
   function startExam(sid, reset) {
     var s = S.find(function (s) { return s.id === sid; }); if (!s) return; if (reset && exams[sid] && !exams[sid].submitted && !confirm('진행 중인 시험을 새로 시작할까요?')) return;
-    pauseTimers(); if (!exams[sid] || reset) exams[sid] = { answers: {}, left: s.count * 60, deadline: null, submitted: false }; state.exam = sid; $('sessionHome').classList.add('hidden'); $('sessionExam').classList.remove('hidden'); save(); if (!exams[sid].left && !exams[sid].submitted) submitExam(); else renderExam(); window.scrollTo(0, 0);
+    navigate(function () {
+      pauseTimers();
+      if (!exams[sid] || reset) exams[sid] = { answers: {}, left: s.count * 60, deadline: null, submitted: false };
+      state.exam = sid;
+      displayScreen();
+      save();
+      if (!exams[sid].left && !exams[sid].submitted) submitExam();
+      window.scrollTo(0, 0);
+    });
   }
   function renderExam() {
     var s = S.find(function (s) { return s.id === state.exam; }), a = exams[s.id], ok = s.questions.filter(function (q) { return a.answers[q.id] === q.answer; }).length, un = s.count - Object.keys(a.answers).length;
@@ -154,7 +233,7 @@
   function relatedTheoryHTML(q) { var list = (THEORY_LINKS[q.id] || []).map(function (id) { return THEORY_BYID[id]; }).filter(Boolean); return '<div class="theory-panel-title">' + esc(q.unit) + ' · 관련 이론</div>' + list.map(function (t, i) { return theoryTopicHTML(t, i === 0, false); }).join('') + '<button class="chip" data-open-theory-unit="' + q.unit + '">이 단원 전체 이론 보기</button>'; }
   function renderTheory() {
     $('theoryUnitFilter').innerHTML = UNITS.map(function (u) { return '<button class="chip ' + (state.theoryUnit === u ? 'on' : '') + '" data-theory-unit="' + u + '">' + u + '</button>'; }).join('');
-    $('theorySearch').value = state.theoryQuery; $('theoryBack').classList.toggle('hidden', !theoryReturn); renderTheoryList(); renderTheoryPractice();
+    $('theorySearch').value = state.theoryQuery; $('theoryBack').classList.toggle('hidden', !state.theoryBack); renderTheoryList(); renderTheoryPractice();
   }
   function renderTheoryList() {
     var query = state.theoryQuery.trim().toLocaleLowerCase(), all = THEORY.topics.filter(function (t) { return t.unit === state.theoryUnit; });
@@ -167,14 +246,25 @@
     var list = topicQuestions(t.id), shown = list.slice(0, state.theoryLimit);
     $('theoryRelated').innerHTML = '<h3 class="theory-related-heading">' + esc(t.unit + ' · ' + t.title) + ' 관련 기출</h3><p class="tip">선택한 급수에서 ' + list.length + '문항 · ' + shown.length + '문항 표시</p>' + (shown.map(function (q) { return card(q, 'theory'); }).join('') || '<div class="empty">선택한 급수의 관련 기출이 없습니다.</div>') + (shown.length < list.length ? '<button class="theory-more" data-theory-more>다음 20문항 보기</button>' : '');
   }
-  function openTheoryUnit(unit, el) {
-    theoryReturn = state.tab !== 'summary' ? { tab: state.tab, sid: state.exam, qid: el && el.dataset.card, scope: el && el.dataset.scope, y: window.scrollY } : theoryReturn;
-    state.theoryUnit = unit; state.theoryQuery = ''; state.theoryTopic = null; show('summary');
+  function openTheoryUnit(unit) {
+    show('summary', function () {
+      state.theoryBack = true;
+      state.theoryUnit = unit;
+      state.theoryQuery = '';
+      state.theoryTopic = null;
+    });
+  }
+  function setRelatedTheory(el, open) {
+    var panel = el.querySelector('.theory-panel');
+    if (!panel) return;
+    if (open && !panel.innerHTML) panel.innerHTML = relatedTheoryHTML(BYID[el.dataset.card]);
+    panel.classList.toggle('hidden', !open);
+    el.querySelector('[data-theory]').setAttribute('aria-expanded', String(open));
   }
   function refreshCard(el, q, open) {
     var scope = el.dataset.scope, tp = el.querySelector('.theory-panel'), theoryOpen = tp && !tp.classList.contains('hidden'); el.outerHTML = card(q, scope);
     var next = $('qc_' + scope + '_' + q.id); if (open) next.querySelector('.ex').classList.remove('hidden');
-    if (theoryOpen && next.querySelector('.theory-panel')) { next.querySelector('.theory-panel').innerHTML = relatedTheoryHTML(q); next.querySelector('.theory-panel').classList.remove('hidden'); next.querySelector('[data-theory]').setAttribute('aria-expanded', 'true'); }
+    if (theoryOpen) setRelatedTheory(next, true);
   }
   function restore(data) {
     if (!object(data) || !object(data.solved) || !object(data.book)) throw new Error('학습 백업 파일이 아닙니다.'); if (data.app && data.app !== 'civil-physics') throw new Error('물리시험 백업 파일이 아닙니다.');
@@ -186,26 +276,53 @@
   document.addEventListener('click', function (event) {
     var t = event.target.closest('button'); if (!t || t.disabled) return; var q, el, id;
     if (t.hasAttribute('data-pick')) { el = t.closest('[data-card]'); q = BYID[el.dataset.card]; var pick = Number(t.dataset.pick); if (el.dataset.scope === 'exam') { var a = exams[state.exam]; if (a.submitted) return; a.answers[q.id] = pick; save(); refreshCard(el, q, false); var cell = document.querySelector('#exGrid [data-jump="' + q.id + '"]'); cell.textContent = '①②③④'[pick - 1]; cell.classList.add('done'); } else { logAnswer(q, pick, el.dataset.scope); save(); refreshCard(el, q, true); renderHome(); if (state.tab === 'today') updateTodayStat(); } return; }
-    if (t.hasAttribute('data-expl')) { t.closest('[data-card]').querySelector('.ex').classList.toggle('hidden'); return; }
-    if (t.hasAttribute('data-theory')) { var panel = t.closest('[data-card]').querySelector('.theory-panel'); if (!panel.innerHTML) panel.innerHTML = relatedTheoryHTML(BYID[t.dataset.theory]); panel.classList.toggle('hidden'); t.setAttribute('aria-expanded', String(!panel.classList.contains('hidden'))); return; }
-    if (t.hasAttribute('data-open-theory-unit')) { openTheoryUnit(t.dataset.openTheoryUnit, t.closest('[data-card]')); return; }
-    if (t.hasAttribute('data-theory-unit')) { state.theoryUnit = t.dataset.theoryUnit; state.theoryQuery = ''; state.theoryTopic = null; renderTheory(); return; }
-    if (t.hasAttribute('data-topic-practice')) { state.theoryTopic = t.dataset.topicPractice; state.theoryLimit = 20; renderTheoryPractice(); $('theoryRelated').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (t.hasAttribute('data-expl')) return navigate(function () {
+      t.closest('[data-card]').querySelector('.ex').classList.toggle('hidden');
+    });
+    if (t.hasAttribute('data-theory')) return navigate(function () {
+      var cardEl = t.closest('[data-card]');
+      setRelatedTheory(cardEl, cardEl.querySelector('.theory-panel').classList.contains('hidden'));
+    });
+    if (t.hasAttribute('data-open-theory-unit')) return openTheoryUnit(t.dataset.openTheoryUnit);
+    if (t.hasAttribute('data-theory-unit')) return navigate(function () {
+      state.theoryUnit = t.dataset.theoryUnit;
+      state.theoryQuery = '';
+      state.theoryTopic = null;
+      renderTheory();
+    });
+    if (t.hasAttribute('data-topic-practice')) return navigate(function () {
+      state.theoryTopic = t.dataset.topicPractice;
+      state.theoryLimit = 20;
+      renderTheoryPractice();
+      $('theoryRelated').scrollIntoView({ block: 'start' });
+    });
     if (t.hasAttribute('data-theory-more')) { state.theoryLimit += 20; renderTheoryPractice(); return; }
-    if (t.id === 'theoryBack' && theoryReturn) { var ret = theoryReturn; theoryReturn = null; show(ret.tab); if (ret.sid) startExam(ret.sid); var anchor = ret.qid && $('qc_' + ret.scope + '_' + ret.qid); if (anchor) anchor.scrollIntoView({ block: 'start' }); else window.scrollTo(0, ret.y); return; }
+    if (t.id === 'theoryBack' && state.theoryBack) return window.history.back();
     if (t.hasAttribute('data-retry')) { id = t.dataset.retry; retry[id] = true; refreshCard(t.closest('[data-card]'), BYID[id], false); return; }
     if (t.hasAttribute('data-clear')) { id = t.dataset.clear; delete solved[id]; delete retry[id]; history = history.filter(function (r) { return r.id !== id; }); save(); renderHome(); renderActive(); return; }
     if (t.hasAttribute('data-book')) { id = t.dataset.book; if (book[id]) delete book[id]; else book[id] = true; save(); renderHome(); if (state.tab === 'book' || (state.tab === 'unit' && state.unitFilter === 'book')) renderActive(); else { t.textContent = book[id] ? '★' : '☆'; t.setAttribute('aria-label', '북마크 ' + (book[id] ? '해제' : '추가')); } return; }
-    if (t.hasAttribute('data-go') || t.hasAttribute('data-tab')) { if ((t.dataset.go || t.dataset.tab) === 'summary') theoryReturn = null; show(t.dataset.go || t.dataset.tab); return; }
-    if (t.hasAttribute('data-g')) { pauseTimers(); state.grade = t.dataset.g; state.track = 'all'; document.querySelectorAll('#gradeBtns button').forEach(function (b) { b.classList.toggle('on', b === t); }); if (state.tab === 'session') show('session'); else { renderHome(); renderActive(); } return; }
+    if (t.hasAttribute('data-go') || t.hasAttribute('data-tab')) return show(t.dataset.go || t.dataset.tab);
+    if (t.hasAttribute('data-g')) return navigate(function () {
+      pauseTimers();
+      state.grade = t.dataset.g;
+      state.track = 'all';
+      state.exam = null;
+      displayScreen();
+    });
     if (t.hasAttribute('data-exam')) { startExam(t.dataset.exam); return; }
     if (t.hasAttribute('data-new-exam')) { startExam(t.dataset.newExam, true); return; }
     if (t.hasAttribute('data-exit-exam')) { show('session'); return; }
     if (t.hasAttribute('data-flt')) { state.track = t.dataset.flt; renderSessions(); return; }
-    if (t.hasAttribute('data-unit')) { state.unit = t.dataset.unit; state.unitFilter = 'all'; renderUnits(); return; }
+    if (t.hasAttribute('data-unit')) return navigate(function () {
+      state.unit = t.dataset.unit;
+      state.unitFilter = 'all';
+      renderUnits();
+    });
     if (t.hasAttribute('data-uf')) { state.unitFilter = t.dataset.uf; renderUnits(); return; }
-    if (t.hasAttribute('data-jump')) { $('qc_exam_' + t.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-    if (t.hasAttribute('data-zoom')) { $('zoomImg').src = t.dataset.zoom; $('zoom').classList.remove('hidden'); $('zoomX').focus(); return; }
+    if (t.hasAttribute('data-jump')) return navigate(function () {
+      $('qc_exam_' + t.dataset.jump).scrollIntoView({ block: 'center' });
+    });
+    if (t.hasAttribute('data-zoom')) return navigate(function () { setZoom(t.dataset.zoom); });
     if (t.id === 'zoomX') { closeZoom(); return; }
     if (t.id === 'btnRec') { show('record'); return; }
     if (t.id === 'tmStart') { toggleTimer(false); return; }
@@ -220,7 +337,24 @@
   });
   $('backupFile').addEventListener('change', async function () { var file = this.files[0]; if (!file) return; try { if (file.size > 10 * 1024 * 1024) throw new Error('백업 파일이 너무 큽니다.'); restore(JSON.parse(await file.text())); } catch (e) { alert('복원할 수 없습니다. ' + e.message); } finally { this.value = ''; } });
   $('theorySearch').addEventListener('input', function () { state.theoryQuery = this.value; state.theoryTopic = null; renderTheoryList(); renderTheoryPractice(); });
-  function closeZoom() { $('zoom').classList.add('hidden'); $('zoomImg').removeAttribute('src'); }
+  function setZoom(src) {
+    $('zoom').classList.toggle('hidden', !src);
+    if (src) {
+      $('zoomImg').src = src;
+      $('zoomX').focus({ preventScroll: true });
+    } else {
+      $('zoomImg').removeAttribute('src');
+    }
+  }
+  function closeZoom() {
+    if (!$('zoom').classList.contains('hidden')) window.history.back();
+  }
   $('zoom').addEventListener('click', function (e) { if (e.target === this) closeZoom(); }); document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeZoom(); }); window.addEventListener('pagehide', pauseTimers);
+  window.addEventListener('popstate', function (event) {
+    var screen = event.state?.[navigationKey];
+    if (screen) restoreScreen(screen);
+  });
+  window.history.scrollRestoration = 'manual';
+  writeScreen('replaceState', captureScreen());
   save(); renderHome(); paintTimers();
 })();
